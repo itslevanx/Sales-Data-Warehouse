@@ -1,0 +1,4 @@
+source_line,line_id,reason
+114,BAD-2,Invalid isoformat string: 'fecha-invalida'
+2937,BAD-3,Producto o tienda desconocidos
+3884,BAD-1,cantidad: fuera de rango

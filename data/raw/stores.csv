@@ -1,0 +1,8 @@
+store_id,store_name,region,channel
+S01,Lima centro,Lima,Tienda
+S02,Lima norte,Lima,Tienda
+S03,Lima online,Lima,Online
+S04,Arequipa,Sur,Tienda
+S05,Cusco online,Sur,Online
+S06,Trujillo,Norte,Tienda
+S07,Chiclayo online,Norte,Online

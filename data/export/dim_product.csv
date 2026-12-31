@@ -1,0 +1,15 @@
+product_id,product_name,category,list_price_cents,unit_cost_cents
+P01,Auriculares,Electrónica,10990,5500
+P02,Teclado,Electrónica,15990,8700
+P03,Monitor,Electrónica,59990,38000
+P04,Mouse,Electrónica,6990,3100
+P05,Mochila,Accesorios,8990,3700
+P06,Soporte laptop,Accesorios,7990,4100
+P07,Cable USB-C,Accesorios,3990,1400
+P08,Lámpara,Hogar,11990,5500
+P09,Organizador,Hogar,4990,1800
+P10,Silla,Hogar,32990,21700
+P11,Botella,Hogar,4490,1700
+P12,Libreta,Oficina,2490,900
+P13,Set de bolígrafos,Oficina,3490,1250
+P14,Calculadora,Oficina,5990,2900

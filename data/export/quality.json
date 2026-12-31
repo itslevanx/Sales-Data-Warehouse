@@ -1,0 +1,13 @@
+{
+  "input_rows": 4123,
+  "accepted_rows": 4117,
+  "rejected_rows": 3,
+  "duplicate_rows": 3,
+  "conflicting_rows": 0,
+  "orders": 2400,
+  "products": 14,
+  "stores": 7,
+  "net_cents": 87180175,
+  "margin_cents": 36132025,
+  "units": 7228
+}
