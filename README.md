@@ -6,11 +6,11 @@ Proyecto end-to-end para transformar transacciones minoristas en indicadores com
 
 **Python 3.11+ · Modelo estrella · Datos 100 % sintéticos**
 
-## Vista previa local
+## Dashboard de ventas
 
-![Resumen estático generado desde el CSV sintético](docs/preview.png)
+![Dashboard de ventas](docs/dashboard.jpg)
 
-La imagen es un resumen estático generado por Python a partir del CSV, no una captura de Power BI ni del panel web.
+[Vista móvil](docs/mobile.jpg) · Datos sintéticos de 2026.
 
 Abre [dashboard/index.html](dashboard/index.html) desde tu computadora después de descargar el repositorio. El panel funciona sin servidor, incluye filtro de región, canal, categoría y fechas, además de exportación de las líneas seleccionadas.
 
@@ -126,12 +126,6 @@ PowerShell: usa `python -m venv .venv`, `.venv\Scripts\Activate.ps1` y define te
 
 **Compatible mediante exportación CSV, sin Power BI Desktop.** [Guía de Power BI web: importación, medidas DAX y diseño del reporte](docs/power-bi-web.md). Este paso es opcional porque Power BI Service aloja los datos importados en Microsoft; no se usa para la ejecución local. Puede requerir cuenta organizacional y permisos. El panel HTML no necesita cuenta ni suscripción.
 
-## Dashboard real
-
-![Dashboard de ventas ejecutado localmente](docs/dashboard.jpg)
-
-[Captura móvil](docs/mobile.jpg).
-
 ## Resultado reproducible de ejemplo
 
 Semilla 2027; 2,400 pedidos ficticios de 2026, 14 productos y 7 tiendas/canales.
@@ -149,7 +143,7 @@ Semilla 2027; 2,400 pedidos ficticios de 2026, 14 productos y 7 tiendas/canales.
 | Unidades vendidas | 7,228 |
 | Ticket promedio | S/ 363.25 |
 
-Estos resultados son demostrativos y **no** representan ventas de una empresa real. Consulta `data/export/quality.json` para las cifras exactas y `data/export/rejected.csv` para los rechazos.
+Consulta `data/export/quality.json` para las cifras exactas y `data/export/rejected.csv` para los rechazos.
 
 ## Diseño y decisiones
 
@@ -170,7 +164,7 @@ python -m unittest discover -s tests -v
 
 Las seis pruebas estándar cubren calidad, integridad, conciliación financiera, consulta SQL, idempotencia, IDs conflictivos, consistencia de pedido y rollback. Las pruebas usan bases temporales SQLite. Tres pruebas adicionales de la lógica DOM (sin navegador) usan Node.js: `node --test tests/dashboard.test.cjs`. Se incluye una prueba opcional del navegador con Playwright en `tests/check_dashboard.py` (instala Playwright y Chromium en tu entorno; la interacción equivalente fue verificada en Chromium sobre Mac Apple Silicon).
 
-PostgreSQL 17 se ejecutó y verificó en Docker Desktop de Mac Apple Silicon: 4,117 filas de hechos, S/ 871,801.75 de ventas y S/ 361,320.25 de margen conciliados directamente con SQL. Se verificaron filtros, reinicio, descarga CSV y diseño móvil sin desbordamientos. Power BI Service se documenta, pero no se ha creado ni subido un modelo o reporte en una cuenta externa.
+PostgreSQL 17 se ejecutó y verificó en Docker Desktop de Mac Apple Silicon: 4,117 filas de hechos, S/ 871,801.75 de ventas y S/ 361,320.25 de margen conciliados directamente con SQL. Se verificaron filtros, reinicio, descarga CSV y diseño móvil sin desbordamientos. La guía de Power BI web incluye la importación del CSV y las medidas DAX.
 
 Para regenerar la imagen **estática** de resumen con los datos actuales, instala `requirements-preview.txt` y ejecuta `python tools/render_preview.py`.
 
