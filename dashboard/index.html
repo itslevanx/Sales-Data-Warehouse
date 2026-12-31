@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Panel local de ventas sintéticas, con análisis dimensional y calidad de datos.">
+  <title>Retail Intelligence | Dashboard de ventas</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="heading">
+      <div>
+        <div class="eyebrow"><span class="pulse"></span> SALES INTELLIGENCE <span class="muted">/ 2026</span></div>
+        <h1>Rendimiento comercial<span>.</span></h1>
+        <p class="subtitle">Ventas, rentabilidad y tendencias en un solo lugar.</p>
+      </div>
+      <div class="badge"><span class="pulse"></span> Datos sintéticos · Local</div>
+    </header>
+    <section class="filters" aria-label="Filtros de ventas">
+      <div class="filter"><label for="region">Región</label><select id="region"><option value="">Todas</option></select></div>
+      <div class="filter"><label for="channel">Canal</label><select id="channel"><option value="">Todos</option></select></div>
+      <div class="filter"><label for="category">Categoría</label><select id="category"><option value="">Todas</option></select></div>
+      <div class="filter"><label for="from">Desde</label><select id="from"></select></div>
+      <div class="filter"><label for="to">Hasta</label><select id="to"></select></div>
+      <button id="reset" type="button">Restablecer</button>
+    </section>
+    <main>
+      <div class="section-title">
+        <h2>Resumen ejecutivo</h2><span id="scope" aria-live="polite">Cargando...</span>
+      </div>
+      <section class="kpis" aria-label="Indicadores clave">
+        <article class="kpi"><span>VENTAS NETAS</span><strong id="net">—</strong><small>Ingreso después de descuentos</small></article>
+        <article class="kpi"><span>MARGEN BRUTO</span><strong id="margin">—</strong><small id="marginPct">Rentabilidad sobre ventas</small></article>
+        <article class="kpi"><span>PEDIDOS</span><strong id="orders">—</strong><small id="units">Unidades vendidas</small></article>
+        <article class="kpi"><span>TICKET PROMEDIO</span><strong id="avg">—</strong><small>Ingreso / pedidos únicos</small></article>
+      </section>
+      <div class="analytics-grid">
+        <section class="panel trend">
+          <div class="panel-top"><div><span class="overline">01 / TENDENCIAS</span><h2>Evolución mensual</h2></div><span class="viz-label">S/ PEN</span></div>
+          <div class="legend"><span><i></i> Ventas netas</span><span><i class="margin-dot"></i> Margen bruto</span><span><i class="negative-dot"></i> Margen negativo (magnitud)</span></div>
+          <div id="trend" class="trend-chart" aria-live="polite"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-top"><div><span class="overline">02 / PORTAFOLIO</span><h2>Ventas por categoría</h2></div><span class="viz-label">%</span></div>
+          <div id="categories" class="bars"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-top"><div><span class="overline">03 / PRODUCTOS</span><h2>Top 5 por ventas</h2></div><span class="viz-label">S/ PEN</span></div>
+          <div id="top" class="bars"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-top"><div><span class="overline">04 / CANALES</span><h2>Rentabilidad por canal</h2></div><span class="viz-label">%</span></div>
+          <div id="channels" class="bars"></div>
+        </section>
+      </div>
+      <section class="panel details">
+        <div class="panel-top"><div><span class="overline">05 / SEGMENTACIÓN</span><h2>Detalle por región y canal</h2></div><button id="download" class="secondary" type="button">Descargar CSV filtrado ↓</button></div>
+        <div class="table-wrap"><table><thead><tr><th scope="col">Región</th><th scope="col">Canal</th><th scope="col">Pedidos</th><th scope="col">Ventas netas</th><th scope="col">Margen bruto</th></tr></thead><tbody id="detail"></tbody></table></div>
+      </section>
+    </main>
+    <footer><span>Modelo dimensional · Python ETL · SQL</span><span>Demostración técnica con datos ficticios · No es Power BI.</span></footer>
+  </div>
+  <noscript>Este panel requiere JavaScript. Los datos se conservan en tu dispositivo.</noscript>
+</body>
+</html>
