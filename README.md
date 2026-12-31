@@ -6,7 +6,13 @@ Proyecto end-to-end para transformar transacciones minoristas en indicadores com
 
 **Python 3.11+ · Modelo estrella · Datos 100 % sintéticos**
 
-## Dashboard de ventas
+## Informe de Power BI
+
+![Informe de ventas en Power BI Service](docs/power-bi-report.jpg)
+
+Informe creado en Power BI Service a partir del CSV sintético. Incluye ventas netas, margen bruto, unidades, evolución mensual y distribución por categoría y región.
+
+## Dashboard de ventas local
 
 ![Dashboard de ventas](docs/dashboard.jpg)
 
@@ -124,7 +130,7 @@ PowerShell: usa `python -m venv .venv`, `.venv\Scripts\Activate.ps1` y define te
 
 ### Power BI Web en Mac
 
-**Compatible mediante exportación CSV, sin Power BI Desktop.** [Guía de Power BI web: importación, medidas DAX y diseño del reporte](docs/power-bi-web.md). Este paso es opcional porque Power BI Service aloja los datos importados en Microsoft; no se usa para la ejecución local. Puede requerir cuenta organizacional y permisos. El panel HTML no necesita cuenta ni suscripción.
+**Informe creado y verificado en Power BI Service, sin Power BI Desktop.** [Guía de Power BI web: importación, medidas DAX y diseño del reporte](docs/power-bi-web.md). Este paso es opcional porque Power BI Service aloja los datos importados en Microsoft; no se usa para la ejecución local. Puede requerir cuenta organizacional y permisos. El panel HTML no necesita cuenta ni suscripción.
 
 ## Resultado reproducible de ejemplo
 
@@ -164,7 +170,7 @@ python -m unittest discover -s tests -v
 
 Las seis pruebas estándar cubren calidad, integridad, conciliación financiera, consulta SQL, idempotencia, IDs conflictivos, consistencia de pedido y rollback. Las pruebas usan bases temporales SQLite. Tres pruebas adicionales de la lógica DOM (sin navegador) usan Node.js: `node --test tests/dashboard.test.cjs`. Se incluye una prueba opcional del navegador con Playwright en `tests/check_dashboard.py` (instala Playwright y Chromium en tu entorno; la interacción equivalente fue verificada en Chromium sobre Mac Apple Silicon).
 
-PostgreSQL 17 se ejecutó y verificó en Docker Desktop de Mac Apple Silicon: 4,117 filas de hechos, S/ 871,801.75 de ventas y S/ 361,320.25 de margen conciliados directamente con SQL. Se verificaron filtros, reinicio, descarga CSV y diseño móvil sin desbordamientos. La guía de Power BI web incluye la importación del CSV y las medidas DAX.
+PostgreSQL 17 se ejecutó y verificó en Docker Desktop de Mac Apple Silicon: 4,117 filas de hechos, S/ 871,801.75 de ventas y S/ 361,320.25 de margen conciliados directamente con SQL. Se verificaron filtros, reinicio, descarga CSV y diseño móvil sin desbordamientos. El informe de Power BI Service se creó y se exportó a PDF con los mismos datos sintéticos; la guía incluye los pasos y medidas DAX opcionales.
 
 Para regenerar la imagen **estática** de resumen con los datos actuales, instala `requirements-preview.txt` y ejecuta `python tools/render_preview.py`.
 

@@ -8,17 +8,17 @@ La base de datos, el ETL y el panel HTML son **100 % locales**. Power BI Service
 - La licencia gratuita de Fabric/Power BI permite crear contenido de uso personal en My workspace / Mi área de trabajo. Compartir o publicar en otras áreas requiere, por regla general, una licencia compatible (Pro/PPU) o condiciones de capacidad/administración.
 - No debe asumirse que la cuenta del usuario tenga habilitada la edición del modelo. Si no aparece una opción o se pide un pago, no comprar ni iniciar una prueba: utilizar el panel local.
 - La importación del archivo local no sincroniza futuras actualizaciones de nuestro almacén. Una vez renovado el CSV, vuelve a importarlo de forma manual.
-- No se ha creado ni publicado ningún reporte en Power BI Service: aquí están los datos y los pasos reproducibles, no un archivo PBIX.
+- El informe de ejemplo se creó en Power BI Service y se guardó en un área de trabajo privada. La [exportación visual del informe](power-bi-report.jpg) se incluye en el repositorio; no se ha habilitado publicación pública ni se distribuye un archivo PBIX.
 
 ## Pasos
 
 1. Ejecuta `python -m warehouse demo` para generar `data/export/sales_powerbi.csv`.
 2. Inicia sesión en Power BI Service → Mi área de trabajo → **Nuevo elemento** → **Modelo semántico** → **CSV** (según la versión también aparece **Get data / Obtener datos** o **Cargar archivo**).
-3. Elige **Upload file / Cargar archivo**, selecciona `sales_powerbi.csv` de tu Mac e importa. Trabaja únicamente con este CSV sintético.
+3. Elige **Upload file / Cargar archivo**, selecciona `sales_powerbi.csv` de tu Mac e importa. También puedes usar el conector Web desde Power Query con el [CSV público versionado del proyecto](https://raw.githubusercontent.com/itslevanx/Sales-Data-Warehouse/31fabfa49152a566d8af3015e0c7a4a96dc819a1/data/export/sales_powerbi.csv), acceso anónimo y privacidad pública. Trabaja únicamente con este CSV sintético.
 4. Comprueba que la tabla sea `sales_powerbi` (ajusta el nombre en las medidas si Power BI usa otro). Revisa tipos: `sale_date` fecha; `quantity`, `*_cents` y `year` enteros; `*_pen` decimal; `order_id`, `month_label`, `category`, `channel` y `region` texto. Si la configuración regional usa coma decimal, ajusta el tipo o usa las medidas sobre columnas enteras en céntimos.
 5. En el modelo semántico, cuando esté habilitada su edición, crea las cuatro medidas con las fórmulas de abajo. Después selecciona **Crear informe**.
-6. Añade tarjetas para Ventas netas, Margen bruto, Pedidos y Ticket medio. Añade gráfico mensual, categorías y canales, así como segmentadores de región, canal, categoría y fecha.
-7. Guarda el reporte para uso personal. No existe demo pública alojada en Power BI, y no se habilita publicación pública.
+6. Reproduce el informe mostrado: tres tarjetas con suma de `net_pen`, `margin_pen` y `quantity`; columnas agrupadas por mes de `sale_date`, barras por `category` y anillo por `region`. Puedes añadir medidas DAX y segmentadores como ampliación.
+7. Guarda el reporte para uso personal. Puedes exportarlo a PDF desde el menú de Power BI. No se habilita publicación pública.
 
 ## Medidas DAX
 
